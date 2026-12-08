@@ -1,0 +1,79 @@
+{
+  "cert_id": "C13",
+  "data": {
+    "rows": [
+      {
+        "conjectured_f_n": 3,
+        "es_1935_cup_cap_bound": 3,
+        "n": 3,
+        "ratio_den": 1,
+        "ratio_num": 1
+      },
+      {
+        "conjectured_f_n": 5,
+        "es_1935_cup_cap_bound": 7,
+        "n": 4,
+        "ratio_den": 5,
+        "ratio_num": 7
+      },
+      {
+        "conjectured_f_n": 9,
+        "es_1935_cup_cap_bound": 21,
+        "n": 5,
+        "ratio_den": 3,
+        "ratio_num": 7
+      },
+      {
+        "conjectured_f_n": 17,
+        "es_1935_cup_cap_bound": 71,
+        "n": 6,
+        "ratio_den": 17,
+        "ratio_num": 71
+      },
+      {
+        "conjectured_f_n": 33,
+        "es_1935_cup_cap_bound": 253,
+        "n": 7,
+        "ratio_den": 3,
+        "ratio_num": 23
+      },
+      {
+        "conjectured_f_n": 65,
+        "es_1935_cup_cap_bound": 925,
+        "n": 8,
+        "ratio_den": 13,
+        "ratio_num": 185
+      },
+      {
+        "conjectured_f_n": 129,
+        "es_1935_cup_cap_bound": 3433,
+        "n": 9,
+        "ratio_den": 129,
+        "ratio_num": 3433
+      },
+      {
+        "conjectured_f_n": 257,
+        "es_1935_cup_cap_bound": 12871,
+        "n": 10,
+        "ratio_den": 257,
+        "ratio_num": 12871
+      },
+      {
+        "conjectured_f_n": 513,
+        "es_1935_cup_cap_bound": 48621,
+        "n": 11,
+        "ratio_den": 9,
+        "ratio_num": 853
+      },
+      {
+        "conjectured_f_n": 1025,
+        "es_1935_cup_cap_bound": 184757,
+        "n": 12,
+        "ratio_den": 1025,
+        "ratio_num": 184757
+      }
+    ]
+  },
+  "sha256": "e04e1284907da8e33914c9495431e37f6a89cbff39f9ee9e1ab9fe2d1f511f7d",
+  "title": "Exact Rational Upper-vs-Conjecture Gap Table (n=3..12)"
+}

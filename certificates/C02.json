@@ -1,0 +1,21 @@
+{
+  "cert_id": "C02",
+  "data": {
+    "even_convex_patterns": [
+      "0000",
+      "0011",
+      "1100",
+      "1111"
+    ],
+    "odd_interior_patterns": [
+      "0001",
+      "0111",
+      "1000",
+      "1110"
+    ],
+    "total_boolean_quads": 16,
+    "valid_packet_count": 8
+  },
+  "sha256": "45dfdba1cfce11dbb3f22d581b3b8aa2584bfc4869ca5329370c34381ea7f83c",
+  "title": "Monotone 3-Signotope Packet Classification"
+}

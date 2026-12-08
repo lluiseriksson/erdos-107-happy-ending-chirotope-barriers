@@ -1,0 +1,14 @@
+{
+  "cert_id": "C10",
+  "data": {
+    "N8_clauses": 896,
+    "N8_sat": true,
+    "N8_vars": 126,
+    "N9_clauses": 1638,
+    "N9_sat": false,
+    "N9_vars": 210,
+    "proves_ES5_equals_9": true
+  },
+  "sha256": "b02dbe2e5326d7a9d6bc2898ea068298c8e6db7291d10a16622c5c0121ed143a",
+  "title": "Szekeres-Peters Signotope Proof of ES(5) = 9"
+}

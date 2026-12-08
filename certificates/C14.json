@@ -1,0 +1,39 @@
+{
+  "cert_id": "C14",
+  "data": {
+    "exact_known": [
+      {
+        "conjecture": 3,
+        "es1935": 3,
+        "exact_ES": 3,
+        "n": 3,
+        "tight": true
+      },
+      {
+        "conjecture": 5,
+        "es1935": 7,
+        "exact_ES": 5,
+        "n": 4,
+        "tight": true
+      },
+      {
+        "conjecture": 9,
+        "es1935": 21,
+        "exact_ES": 9,
+        "n": 5,
+        "tight": true
+      },
+      {
+        "conjecture": 17,
+        "es1935": 71,
+        "exact_ES": 17,
+        "n": 6,
+        "tight": true
+      }
+    ],
+    "open_frontier_n": 7,
+    "open_lower_N32_verified": true
+  },
+  "sha256": "30c712ef194fe36698df68d8b68a7300525fd8f52e83774c894d575db1e640ad",
+  "title": "Known Exact Values ES(3..6) vs Conjecture and Cup-Cap Bounds"
+}

@@ -1,0 +1,24 @@
+{
+  "cert_id": "C11",
+  "data": {
+    "census": [
+      {
+        "N": 4,
+        "convex4_free": 4,
+        "total_packet_signotopes": 8
+      },
+      {
+        "N": 5,
+        "convex4_free": 0,
+        "total_packet_signotopes": 62
+      },
+      {
+        "N": 6,
+        "convex5_free": 496,
+        "total_packet_signotopes": 908
+      }
+    ]
+  },
+  "sha256": "069b160154fc9677f48dc9104ec8202c1108a8f291a8f708d19bf279449b867c",
+  "title": "Exact 3-Signotope and Convex-Free Survivor Census"
+}

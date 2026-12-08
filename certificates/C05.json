@@ -1,0 +1,29 @@
+{
+  "cert_id": "C05",
+  "data": {
+    "N": 4,
+    "convex_4_count": 0,
+    "general_position": true,
+    "n": 4,
+    "points": [
+      [
+        0,
+        0
+      ],
+      [
+        10000,
+        10000
+      ],
+      [
+        10512,
+        10032
+      ],
+      [
+        20000,
+        40000
+      ]
+    ]
+  },
+  "sha256": "6a5630b279467670aeecc6dbab11cad411e8eb8d8ebefe294e1fe08f7d33c1b6",
+  "title": "ES(4) Lower Bound Witness (N=4, Zero Convex 4-gons)"
+}

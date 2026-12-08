@@ -1,0 +1,10 @@
+{
+  "cert_id": "C03",
+  "data": {
+    "even_vs_convexhull_mismatches": 0,
+    "packet_violations": 0,
+    "quads_checked": 1820
+  },
+  "sha256": "10546074897d6baced42ccc46546fca402947f4770bdc25b6830c281d7e7d3fc",
+  "title": "Realizability and Caratheodory Parity Equivalence (1820 Quads)"
+}

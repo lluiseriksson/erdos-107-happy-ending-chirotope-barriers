@@ -1,0 +1,111 @@
+{
+  "ast_purity": {
+    "ast_clean": true,
+    "ast_div": 0,
+    "files_checked": [
+      "verify_erdos107.py"
+    ],
+    "float_calls": 0,
+    "float_literals": 0
+  },
+  "certificate_count": 16,
+  "certificates": [
+    {
+      "cert_id": "C01",
+      "file": "C01.json",
+      "sha256": "9d7d4490fcc4612e8ad53f32c7756f723922d84d302d43cacb9629d92fcbcf8f",
+      "title": "Grassmann-Plucker Determinant Syzygies"
+    },
+    {
+      "cert_id": "C02",
+      "file": "C02.json",
+      "sha256": "45dfdba1cfce11dbb3f22d581b3b8aa2584bfc4869ca5329370c34381ea7f83c",
+      "title": "Monotone 3-Signotope Packet Classification"
+    },
+    {
+      "cert_id": "C03",
+      "file": "C03.json",
+      "sha256": "10546074897d6baced42ccc46546fca402947f4770bdc25b6830c281d7e7d3fc",
+      "title": "Realizability and Caratheodory Parity Equivalence (1820 Quads)"
+    },
+    {
+      "cert_id": "C04",
+      "file": "C04.json",
+      "sha256": "07187d5ade8dbc3ae31ed5010030cab1e74e2d7d48082da343bd0f123c72c60b",
+      "title": "Recursive Cup-Cap-Free T(k,l) Construction Matrix"
+    },
+    {
+      "cert_id": "C05",
+      "file": "C05.json",
+      "sha256": "6a5630b279467670aeecc6dbab11cad411e8eb8d8ebefe294e1fe08f7d33c1b6",
+      "title": "ES(4) Lower Bound Witness (N=4, Zero Convex 4-gons)"
+    },
+    {
+      "cert_id": "C06",
+      "file": "C06.json",
+      "sha256": "52334182aed34b80e040e1972d8bd4ba637e21e5a269beab20351c9bdabe4f6c",
+      "title": "ES(5) Lower Bound Witness (N=8, Zero Convex 5-gons)"
+    },
+    {
+      "cert_id": "C07",
+      "file": "C07.json",
+      "sha256": "720d19c70a1221c5cb6ae86963fab35d35c9517bdb7d01b1801ca30b929b6a52",
+      "title": "ES(6) Lower Bound Witness (N=16, Zero Convex 6-gons)"
+    },
+    {
+      "cert_id": "C08",
+      "file": "C08.json",
+      "sha256": "6da0058e173a267a462d62653132f91dd6bff626fe5e25cb7011b54fc4b16157",
+      "title": "ES(7) Lower Bound Witness (N=32, Zero Convex 7-gons)"
+    },
+    {
+      "cert_id": "C09",
+      "file": "C09.json",
+      "sha256": "c034cc4f4f12987aba2c5fe5f9508b4b7982c3cb78dce7244892fa321afd6b61",
+      "title": "Szekeres-Peters Signotope Proof of ES(4) = 5"
+    },
+    {
+      "cert_id": "C10",
+      "file": "C10.json",
+      "sha256": "b02dbe2e5326d7a9d6bc2898ea068298c8e6db7291d10a16622c5c0121ed143a",
+      "title": "Szekeres-Peters Signotope Proof of ES(5) = 9"
+    },
+    {
+      "cert_id": "C11",
+      "file": "C11.json",
+      "sha256": "069b160154fc9677f48dc9104ec8202c1108a8f291a8f708d19bf279449b867c",
+      "title": "Exact 3-Signotope and Convex-Free Survivor Census"
+    },
+    {
+      "cert_id": "C12",
+      "file": "C12.json",
+      "sha256": "ecc954e46df67c5919472f04911749473e3f52053d8569ba5436a51f937226fd",
+      "title": "Non-Signotope Separation Barrier (8 Realizability-Forbidden Patterns)"
+    },
+    {
+      "cert_id": "C13",
+      "file": "C13.json",
+      "sha256": "e04e1284907da8e33914c9495431e37f6a89cbff39f9ee9e1ab9fe2d1f511f7d",
+      "title": "Exact Rational Upper-vs-Conjecture Gap Table (n=3..12)"
+    },
+    {
+      "cert_id": "C14",
+      "file": "C14.json",
+      "sha256": "30c712ef194fe36698df68d8b68a7300525fd8f52e83774c894d575db1e640ad",
+      "title": "Known Exact Values ES(3..6) vs Conjecture and Cup-Cap Bounds"
+    },
+    {
+      "cert_id": "C15",
+      "file": "C15.json",
+      "sha256": "9e3514e31de98c0bf63928e757aa13a9a2c380beb34f80a1285cfe8707e6b4c2",
+      "title": "Vertical Shear Determinant Invariance across ES(6) Triples"
+    },
+    {
+      "cert_id": "C16",
+      "file": "C16.json",
+      "sha256": "9cd059c2f8b67f8c3f11120b5420c04923c04904666cc4b744d7dc7f56d77bd6",
+      "title": "Convex-Layer Onion Decomposition of ES Lower-Bound Sets"
+    }
+  ],
+  "project": "erdos-107-happy-ending-chirotope-barriers"
+}

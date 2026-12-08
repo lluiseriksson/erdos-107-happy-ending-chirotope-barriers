@@ -1,0 +1,118 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks,unicode]{hyperref}
+
+\emergencystretch=2em
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\title{Erd\H{o}s \#107 Happy Ending Chirotope Barriers: Pure \texttt{Init} Lean~4.36.0 Formalization of Pl\"ucker 3-Signotopes, Exact \texorpdfstring{$\mathbb{Z}^2$}{Z2} Extremal Witnesses, and SAT Extinction Thresholds}
+\author{Llu\'is Eriksson}
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained formalization and exact-integer verification of the planar chirotope and monotone $3$-signotope machinery underlying Erd\H{o}s Problem~\#107 (the Erd\H{o}s--Szekeres ``Happy Ending'' function $ES(n)$, conjectured to equal $2^{n-2}+1$). Using zero-import Lean~4.36.0 (\texttt{Init} only, \texttt{-DwarningAsError=true}, zero \texttt{Mathlib}, zero \texttt{sorryAx}, and zero \texttt{Classical.choice}), we mechanize $25$ universal theorems in \texttt{HappyEndingChirotope} and $16$ kernel \texttt{decide} certificates in \texttt{HappyEndingCerts}. A core formal finding is that two horizontal Pl\"ucker $x$-syzygies do not suffice by themselves to deduce the monotone $3$-signotope \texttt{packet} axiom on $x$-ordered planar quadruples: orientation patterns \texttt{0110} and \texttt{1001} survive until blocked by a third exact determinant identity, \texttt{plucker\_mid\_x\_id}. We pair the formalization with an AST-audited zero-float Python suite emitting $16$ SHA-256 certificates (\texttt{C01}--\texttt{C16}), explicit $\mathbb{Z}^2$ cup/cap-free witnesses up to $ES(7)\ge 33$ ($N=32$ points, zero convex $7$-gons), and CaDiCaL~153 SAT proofs of $ES(4)=5$ and $ES(5)=9$.
+\end{abstract}
+
+\section{Introduction}
+For $n \ge 3$, let $ES(n)$ denote the least integer $N$ such that every planar set of $N$ points in general position contains $n$ points in convex position. Erd\H{o}s and Szekeres (1935) proved $ES(n) \le \binom{2n-4}{n-2}+1$ via cup--cap decomposition and later constructed $2^{n-2}$-point sets free of convex $n$-gons, conjecturing $ES(n)=2^{n-2}+1$. While $ES(3)=3$, $ES(4)=5$, $ES(5)=9$, and $ES(6)=17$ are settled (with $ES(6)=17$ established via monotone $3$-signotope SAT encodings by Szekeres and Peters), the open frontier starts at $n=7$, where $33 \le ES(7) \le 253$ in the elementary cup--cap bound.
+
+This note isolates exact algebraic realizability syzygies in $\mathbb{Z}^2$ from purely combinatorial $3$-signotope SAT thresholds, checking every determinant identity, Carath\'eodory parity equivalence, recursive $T(k,\ell)$ witness, and binomial gap bound in both kernel-checked Lean~4.36.0 and exact integer/rational Python.
+
+\section{Pl\"ucker Syzygies and 3-Signotope Packet Formalization}
+For $p=(x_p,y_p)\in\mathbb{Z}^2$, define the twice-signed area determinant
+\[
+\det_3(p,q,r) = (x_q-x_p)(y_r-y_p) - (y_q-y_p)(x_r-x_p).
+\]
+In \texttt{HappyEndingChirotope}, we prove translation and vertical-shear invariance (\texttt{det3\_translate}, \texttt{det3\_x\_shear}), cyclic and swap antisymmetry, and four exact bilinear Grassmann--Pl\"ucker syzygies on quadruples $a,b,c,d\in\mathbb{Z}^2$:
+\begin{align}
+\det_3(a,b,c) - \det_3(a,b,d) + \det_3(a,c,d) - \det_3(b,c,d) &= 0, \label{eq:unit}\\
+(x_d-x_a)\det_3(b,c,d) - (x_b-x_a)\det_3(a,c,d) &= (x_c-x_a)\det_3(a,b,d),\\
+(x_d-x_c)\det_3(a,b,c) + (x_c-x_a)\det_3(b,c,d) &= (x_c-x_b)\det_3(a,c,d). \label{eq:mid}
+\end{align}
+Equations~\eqref{eq:unit}--\eqref{eq:mid} correspond to \texttt{plucker\_unit\_id}, \texttt{plucker\_right\_x\_id}, and \texttt{plucker\_mid\_x\_id}, paired with \texttt{plucker\_left\_x\_id}.
+
+\begin{theorem}[\texttt{realizable\_satisfies\_packet}]
+For every $x$-sorted quadruple $x_a < x_b < x_c < x_d$ in general position, the boolean triple orientations $(s_1,s_2,s_3,s_4) = (\det_3(a,b,c)>0,\ \det_3(a,b,d)>0,\ \det_3(a,c,d)>0,\ \det_3(b,c,d)>0)$ satisfy the monotone $3$-signotope \texttt{packet} predicate:
+\[
+(s_1=s_2=s_3)\ \lor\ (s_1=s_2\land s_3=s_4)\ \lor\ (s_2=s_3=s_4).
+\]
+\end{theorem}
+
+During formal proof engineering, \texttt{plucker\_left\_x\_id} and \texttt{plucker\_right\_x\_id} left the patterns \texttt{0110} and \texttt{1001} unrefuted; deriving~\eqref{eq:mid} (\texttt{plucker\_mid\_x\_id}), in which $x_d-x_c$, $x_c-x_a$, and $x_c-x_b$ are all strictly positive, eliminates both remaining patterns and seals all $8$ non-signotope states cleanly.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{../figures/fig2_signotope_landscape.png}
+\caption{Complete $16$-state partition of $(s_1,s_2,s_3,s_4)$ under \texttt{packet} and \texttt{even} (left), alongside exact $3$-signotope survivor counts and SAT extinction thresholds $ES(4)=5$ and $ES(5)=9$ (right).}
+\label{fig:signotope}
+\end{figure}
+
+Out of all $16$ boolean quadruples, exactly $8$ satisfy \texttt{packet} (\texttt{cert02}, Figure~\ref{fig:signotope}). Theorem \texttt{packet\_even\_or\_interior4} proves that \texttt{even} (\texttt{0000}, \texttt{0011}, \texttt{1100}, \texttt{1111}) holds iff all four triangles form a convex $4$-gon (\texttt{packet\_even\_iff\_convex4}), whereas the $4$ odd \texttt{packet} patterns (\texttt{0001}, \texttt{0111}, \texttt{1000}, \texttt{1110}) force an interior vertex (\texttt{packet\_not\_even\_iff\_interior4}).
+
+\section{Explicit \texorpdfstring{$\mathbb{Z}^2$}{Z2} Extremal Witnesses and Cup--Cap Bounds}
+Following Erd\H{o}s and Szekeres, we formalize Pascal binomial monotonicity (\texttt{binom\_le\_pow2}), adjacent-triple cup/cap sign transitivity (\texttt{det3\_cup\_trans}, \texttt{det3\_cap\_trans}), and the combinatorial identities
+\[
+\sum_{m=0}^{n-2}\binom{n-2}{m} = 2^{n-2}, \qquad \binom{2n-4}{n-2} + 1 \le 2^{2n-4} + 1
+\]
+(\texttt{erdos\_szekeres\_lower\_sum} and \texttt{erdos\_szekeres\_upper\_le\_pow2}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{../figures/fig1_es_constructions.png}
+\caption{Exact integer realizations \texttt{buildES} placed along the convex parabolic spine $(m\cdot 10^4, m^2\cdot 10^4)$: (a) $ES(5)$ witness ($N=8$, zero convex $5$-gons); (b) $ES(6)$ witness ($N=16$, zero convex $6$-gons) with $B_2=T(4,4)$ inset.}
+\label{fig:esconstructions}
+\end{figure}
+
+In \texttt{HappyEndingCerts}, pure structural \texttt{List}/\texttt{Nat} recursion realizes $B_m = T(m+2, n-m)$ along $(m\cdot\mathrm{scale}, m^2\cdot\mathrm{scale})$ (Figure~\ref{fig:esconstructions}). Kernel \texttt{decide} proves general position and absence of convex $n$-gons for $n=4$ ($N=4$, \texttt{cert04}--\texttt{cert06}), $n=5$ ($N=8$, \texttt{cert07}--\texttt{cert09}), and $n=6$ ($N=16$, \texttt{cert10}--\texttt{cert12}), plus cup/cap freedom on $T(3,4)$ (\texttt{cert13}) and $T(4,4)$ (\texttt{cert14}). For $n=7$, exact-$\mathbb{Z}$ verification in certificate \texttt{C08} shows that scaling to $(\mathrm{dx},\mathrm{dy},\mathrm{scale})=(262144,16384,10^7)$ avoids integer dyadic collapse at depth $5$ and certifies a $32$-point general-position set ($\max|x|,|y|=250{,}000{,}000$, block sizes $[1,5,10,10,5,1]$) with $0$ convex $7$-gons ($ES(7)\ge 33$).
+
+\section{SAT Thresholds and Asymptotic Barrier Gap}
+Using CaDiCaL~153 (\texttt{C09}--\texttt{C11}), CNF encodings of \texttt{packet} plus no convex $n$-gons establish exact combinatorial thresholds:
+\begin{itemize}
+\item $n=4$: $N=4$ is SAT ($5$ vars, $13$ clauses; $4/8$ signotopes convex-$4$-free) and $N=5$ is UNSAT ($15$ vars, $65$ clauses; $0/62$ free), independently closed across all $1024$ bitmasks in Lean (\texttt{cert15}).
+\item $n=5$: $N=8$ is SAT ($126$ vars, $896$ clauses) and $N=9$ is UNSAT ($210$ vars, $1638$ clauses), while $N=6$ retains $496/908$ convex-$5$-free signotopes.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{../figures/fig3_asymptotic_barriers.png}
+\caption{(a) Exponential $\log_2$ gap between $2^{n-2}+1$, $2^n$, and $\binom{2n-4}{n-2}+1$ for $n=3\dots 12$; (b) exact convex-hull onion-peeling layer counts of \texttt{buildES(n)}, all bounded strictly below $n$.}
+\label{fig:barriers}
+\end{figure}
+
+Figure~\ref{fig:barriers} illustrates exact rational gap ratios (\texttt{C13}) rising from $7/5$ ($n=4$) and $23/3$ ($n=7$: $253$ vs.\ $33$) to $184757/1025$ ($n=12$). Across \texttt{buildES(4..7)}, onion-peeling decomposition (\texttt{C16}) gives layer profiles $[3,1]$, $[4,4]$, $[5,5,3,3]$, and $[6,6,6,5,6,3]$, each strictly below $n$.
+
+\section{Verification Audit and Artifact Manifest}
+All checks executed remotely on OVH Limburgo (\texttt{ovh-compute}, Lean~4.36.0) with strict reproducibility:
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Layer & Scope / Result & Status \\
+\midrule
+\texttt{HappyEndingChirotope} & 25 universal theorems & 0 \texttt{sorryAx}, 0 \texttt{Classical.choice} \\
+\texttt{HappyEndingCerts} & 16 kernel \texttt{decide} certs & 0 \texttt{sorryAx}, 0 \texttt{Classical.choice} \\
+\texttt{verify\_erdos107.py} & \texttt{C01}--\texttt{C16} exact $\mathbb{Z}/\mathbb{Q}$ & \texttt{ast\_clean=true} (0 float) \\
+\texttt{pytest} suite & 58 adversarial tests & 58 passed (1.61\,s) \\
+\bottomrule
+\end{tabular}
+\caption{Verification audit summary. Deterministic JSON certificates carry SHA-256 digests in \texttt{MANIFEST.json} (e.g.\ \texttt{C01}: \texttt{9d7d4490...}, \texttt{C08}: \texttt{6da0058e...}, \texttt{C10}: \texttt{b02dbe2e...}, \texttt{C16}: \texttt{9cd059c2...}).}
+\label{tab:audit}
+\end{table}
+
+\end{document}

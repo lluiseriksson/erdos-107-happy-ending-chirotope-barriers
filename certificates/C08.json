@@ -1,0 +1,20 @@
+{
+  "cert_id": "C08",
+  "data": {
+    "N": 32,
+    "block_sizes": [
+      1,
+      5,
+      10,
+      10,
+      5,
+      1
+    ],
+    "convex_7_count": 0,
+    "general_position": true,
+    "max_coord": 250000000,
+    "n": 7
+  },
+  "sha256": "6da0058e173a267a462d62653132f91dd6bff626fe5e25cb7011b54fc4b16157",
+  "title": "ES(7) Lower Bound Witness (N=32, Zero Convex 7-gons)"
+}

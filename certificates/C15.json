@@ -1,0 +1,15 @@
+{
+  "cert_id": "C15",
+  "data": {
+    "determinant_mismatches": 0,
+    "shears_tested": [
+      -7,
+      -1,
+      3,
+      19
+    ],
+    "triples_per_shear": 560
+  },
+  "sha256": "9e3514e31de98c0bf63928e757aa13a9a2c380beb34f80a1285cfe8707e6b4c2",
+  "title": "Vertical Shear Determinant Invariance across ES(6) Triples"
+}

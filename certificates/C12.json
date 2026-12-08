@@ -1,0 +1,19 @@
+{
+  "cert_id": "C12",
+  "data": {
+    "forbidden_count": 8,
+    "forbidden_patterns": [
+      "0010",
+      "0100",
+      "0101",
+      "0110",
+      "1001",
+      "1010",
+      "1011",
+      "1101"
+    ],
+    "realizable_violation_count": 0
+  },
+  "sha256": "ecc954e46df67c5919472f04911749473e3f52053d8569ba5436a51f937226fd",
+  "title": "Non-Signotope Separation Barrier (8 Realizability-Forbidden Patterns)"
+}
